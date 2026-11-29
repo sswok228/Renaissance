@@ -1,104 +1,359 @@
+```html
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Glass Gradient Background</title>
-<style>
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Ренессанс — Ресторан высокой европейской кухни</title>
+    
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Подключение шрифтов Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
-  body {
-    /* Темный градиентный фон на заднем плане */
-    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+    <!-- Конфигурация цветов и шрифтов -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#070709',
+                        charcoal: '#111115',
+                        graphite: '#18181D',
+                        gold: {
+                            light: '#F6E7B2',
+                            DEFAULT: '#D4AF37',
+                            dark: '#9E7415'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
 
-  .waves-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-    overflow: hidden;
-  }
+    <!-- Стили для многослойного фона ар-деко, стеклянных карточек и печати -->
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
 
-  /* Общие настройки для волн */
-  .wave {
-    position: absolute;
-    width: 200vw;
-    height: 200vh;
-    top: -50vh;
-    left: -50vw;
-    border-radius: 40%; /* Скругляем углы, чтобы получить волну */
-    filter: blur(60px); /* Сильное размытие для мягкости */
-  }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            background-color: #070709;
+            color: #F5F5F5;
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
 
-  /* Градиентная волна 1 (перелив от белого к прозрачному) */
-  .wave-1 {
-    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%);
-    animation: rotateWave 15s infinite linear;
-  }
+        /* Многослойный роскошный фон с геометрией ар-деко и теплым золотым свечением */
+        .luxury-bg {
+            background-color: #070709;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.13) 0%, transparent 42%),
+                radial-gradient(circle at 85% 32%, rgba(170, 124, 17, 0.11) 0%, transparent 46%),
+                radial-gradient(circle at 50% 72%, rgba(212, 175, 55, 0.09) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='0.065' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Cpath d='M40 12 L68 40 L40 68 L12 40 Z'/%3E%3Ccircle cx='40' cy='40' r='5'/%3E%3Cpath d='M0 0 L15 15 M80 0 L65 15 M0 80 L15 65 M80 80 L65 65'/%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+        }
 
-  /* Градиентная волна 2 (перелив от серого к прозрачному, работает в обратную сторону) */
-  .wave-2 {
-    background: radial-gradient(circle at 30% 70%, rgba(180, 180, 180, 0.3) 0%, rgba(180, 180, 180, 0) 70%);
-    animation: rotateWave 22s infinite linear reverse;
-  }
+        /* Полупрозрачные секции поверх общего фона */
+        .section-dark {
+            background: linear-gradient(180deg, rgba(7, 7, 9, 0.84) 0%, rgba(14, 14, 18, 0.88) 100%);
+        }
 
-  /* Градиентная волна 3 (темно-серый перелив для объема) */
-  .wave-3 {
-    background: radial-gradient(circle at 70% 30%, rgba(100, 100, 100, 0.4) 0%, rgba(100, 100, 100, 0) 60%);
-    animation: rotateWave 30s infinite linear;
-  }
+        .section-tinted {
+            background: linear-gradient(180deg, rgba(17, 17, 21, 0.90) 0%, rgba(10, 10, 13, 0.92) 100%);
+        }
 
-  /* Стеклянный слой (Glassmorphism) */
-  .glass-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
-    /* Плавный градиент поверх волн, имитирующий блик на стекле */
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0.6) 100%);
-    backdrop-filter: blur(15px); /* Размытие */
-    -webkit-backdrop-filter: blur(15px);
-    pointer-events: none;
-  }
+        /* Стеклянные карточки с золотой рамкой */
+        .glass-card {
+            background: rgba(17, 17, 22, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.65);
+            box-shadow: 0 14px 36px rgba(212, 175, 55, 0.12);
+            transform: translateY(-2px);
+        }
 
-  /* Анимация вращения и пульсации (чтобы волны извивались) */
-  @keyframes rotateWave {
-    0% {
-      transform: rotate(0deg) scale(1);
-    }
-    50% {
-      transform: rotate(180deg) scale(1.1);
-    }
-    100% {
-      transform: rotate(360deg) scale(1);
-    }
-  }
+        /* Золотой градиент для заголовков */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F6E7B2 0%, #D4AF37 50%, #9E7415 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-</style>
+        /* Золотая кнопка */
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #9E7415 100%);
+            color: #070709;
+            transition: all 0.25s ease;
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #F6E7B2 0%, #D4AF37 100%);
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Фон главного первого экрана */
+        .hero-overlay {
+            background:
+                radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.18) 0%, rgba(7, 7, 9, 0.75) 58%, rgba(7, 7, 9, 0.96) 100%);
+        }
+
+        /* Анимация плавного появления */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease forwards;
+        }
+
+        /* Стили версии для печати меню (для зачета на УПК) */
+        @media print {
+            body, .luxury-bg {
+                background: #FFFFFF !important;
+                background-image: none !important;
+                color: #000000 !important;
+            }
+            #gold-particles, header, section:not(#menu), footer, #menu-filters, #print-menu-btn, #booking-modal, #gallery-lightbox {
+                display: none !important;
+            }
+            #menu {
+                display: block !important;
+                background: #FFFFFF !important;
+                padding: 0 !important;
+                border: none !important;
+            }
+            #menu h2, #menu h3, #menu h4, #menu p, #menu span {
+                color: #000000 !important;
+                background: transparent !important;
+                -webkit-text-fill-color: #000000 !important;
+            }
+            .menu-category-block {
+                break-inside: avoid;
+                margin-bottom: 18px !important;
+                border-bottom: 1px solid #CCCCCC;
+                padding-bottom: 10px;
+            }
+            .menu-card {
+                background: #FFFFFF !important;
+                border: 1px solid #DDDDDD !important;
+                box-shadow: none !important;
+                backdrop-filter: none !important;
+                padding: 10px 12px !important;
+            }
+        }
+    </style>
 </head>
-<body>
+<body class="luxury-bg antialiased selection:bg-gold selection:text-obsidian relative">
 
-  <div class="waves-container">
-    <div class="wave wave-1"></div>
-    <div class="wave wave-2"></div>
-    <div class="wave wave-3"></div>
-  </div>
+    <!-- Canvas для плавно мерцающих золотых частиц на заднем фоне -->
+    <canvas id="gold-particles" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-  <div class="glass-overlay"></div>
+    <!-- ==================== 1. ШАПКА САЙТА (HEADER) ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-2">
+                <!-- Логотип -->
+                <a href="#" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full border border-gold flex items-center justify-center bg-obsidian/80 group-hover:bg-gold/15 transition">
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-gold">R</span>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="font-serif text-lg sm:text-2xl md:text-3xl font-bold tracking-wider sm:tracking-widest text-gold-gradient block leading-none truncate">
+                            РЕНЕССАНС
+                        </span>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.26em] text-gray-400 block mt-1 truncate">
+                            Fine Dining Restaurant
+                        </span>
+                    </div>
+                </a>
 
-</body>
-</html>
+                <!-- Десктопная навигация -->
+                <nav class="hidden lg:flex items-center space-x-6 text-xs tracking-wider uppercase">
+                    <a href="#gallery" class="text-gray-300 hover:text-gold transition">Залы и атмосфера</a>
+                    <a href="#menu" class="text-gray-300 hover:text-gold transition">Меню</a>
+                    <a href="#about" class="text-gray-300 hover:text-gold transition">Стандарты</a>
+                    <a href="#reservation" class="text-gray-300 hover:text-gold transition">Бронирование</a>
+                    <a href="#contacts" class="text-gray-300 hover:text-gold transition">Контакты</a>
+                </nav>
+
+                <!-- Кнопка брони (Десктоп) -->
+                <div class="hidden lg:block shrink-0">
+                    <a href="#reservation" class="btn-gold px-5 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-widest inline-block">
+                        Забронировать стол
+                    </a>
+                </div>
+
+                <!-- Кнопка мобильного меню (Бургер) -->
+                <button id="mobile-menu-btn" type="button" aria-label="Открыть меню навигации"
+                    class="lg:hidden shrink-0 p-2.5 rounded-xl border border-gold/40 text-gold hover:bg-gold/10 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-charcoal/95 backdrop-blur-lg border-b border-gold/30 px-4 pt-2 pb-6 space-y-2 shadow-2xl">
+            <a href="#gallery" class="mobile-link block py-3 px-4 rounded-xl text-sm uppercase tracking-wider text-gray-200 hover:bg-gold/10 hover:text-gold">Залы и атмосфера</a>
+            <a href="#menu" class="mobile-link block py-3 px-4 rounded-xl text-sm uppercase tracking-wider text-gray-200 hover:bg-gold/10 hover:text-gold">Меню ресторана</a>
+            <a href="#about" class="mobile-link block py-3 px-4 rounded-xl text-sm uppercase tracking-wider text-gray-200 hover:bg-gold/10 hover:text-gold">Стандарты сервиса</a>
+            <a href="#reservation" class="mobile-link block py-3 px-4 rounded-xl text-sm uppercase tracking-wider text-gray-200 hover:bg-gold/10 hover:text-gold">Бронирование столика</a>
+            <a href="#contacts" class="mobile-link block py-3 px-4 rounded-xl text-sm uppercase tracking-wider text-gray-200 hover:bg-gold/10 hover:text-gold">Контакты</a>
+            <div class="pt-2">
+                <a href="#reservation" class="mobile-link btn-gold w-full text-center py-3.5 rounded-xl text-xs font-semibold uppercase tracking-widest block">
+                    Забронировать стол
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. ГЛАВНЫЙ ПЕРВЫЙ ЭКРАН (HERO) ==================== -->
+    <section class="relative z-10 min-h-[92vh] flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 hero-overlay border-b border-gold/25">
+        <!-- Декоративная двойная рамка в стиле ар-деко -->
+        <div class="hidden sm:block absolute inset-7 border border-gold/20 rounded-3xl pointer-events-none"></div>
+        <div class="hidden md:block absolute inset-9 border border-gold/10 rounded-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 w-full max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-obsidian/70 border border-gold/30 mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                <span class="text-gold-light text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.3em] break-words">
+                    1-я наценочная категория • Высокая кухня
+                </span>
+            </div>
+            
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-wide sm:tracking-wider text-gold-gradient mb-5 break-words leading-tight">
+                РЕНЕССАНС
+            </h1>
+
+            <!-- Золотой разделитель -->
+            <div class="flex items-center justify-center gap-3 my-5">
+                <span class="h-px w-12 sm:w-24 bg-gradient-to-r from-transparent to-gold"></span>
+                <span class="w-2.5 h-2.5 rotate-45 border border-gold bg-gold/20"></span>
+                <span class="h-px w-12 sm:w-24 bg-gradient-to-l from-transparent to-gold"></span>
+            </div>
+
+            <p class="text-gray-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-8 px-1 break-words">
+                Искусство высокой европейской и авторской гастрономии. Благородная черно-золотая эстетика залов, классическая сервировка и 30 позиций авторского меню.
+            </p>
+
+            <!-- Кнопки действий -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-5 max-w-md sm:max-w-none mx-auto">
+                <a href="#menu" class="btn-gold px-7 py-4 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-widest text-center">
+                    Открыть меню (30 блюд)
+                </a>
+                <a href="#gallery" class="px-7 py-4 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-widest bg-obsidian/60 border border-gold/50 text-gold-light hover:bg-gold/15 hover:border-gold transition text-center">
+                    Посмотреть залы
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. ГАЛЕРЕЯ ИНТЕРЬЕРА И СТОЛИКОВ ==================== -->
+    <section id="gallery" class="relative z-10 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 section-tinted border-b border-gold/25">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-gold text-xs uppercase tracking-[0.28em] block">Интерьер и посадочные зоны</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2.5 mb-4 break-words leading-tight">
+                    Залы и атмосфера <span class="text-gold">«Ренессанс»</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                    Выберите идеальное пространство для романтического ужина, деловых переговоров или торжественного приема. Нажмите на фото для просмотра или сразу забронируйте понравившуюся зону.
+                </p>
+            </div>
+
+            <!-- Сетка 4 карточек галереи -->
+            <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Карточки генерируются через JS для синхронизации с лайтбоксом и формой брони -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. ГАСТРОНОМИЧЕСКАЯ КАРТА (МЕНЮ) ==================== -->
+    <section id="menu" class="relative z-10 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 section-dark border-b border-gold/25">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+                <span class="text-gold text-xs uppercase tracking-[0.28em] block">Гастрономическая карта</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2.5 mb-4 break-words leading-tight">
+                    Меню ресторана «Ренессанс»
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-6">
+                    Составлено по строгой классической последовательности подачи блюд: от холодных закусок до десертов и напитков с указанием выхода через дробь.
+                </p>
+
+                <!-- Кнопка версии для печати -->
+                <button id="print-menu-btn" type="button" onclick="window.print()"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-obsidian/70 border border-gold/45 text-gold-light hover:bg-gold/15 hover:border-gold text-xs uppercase tracking-widest transition">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    <span>Версия меню для печати</span>
+                </button>
+            </div>
+
+            <!-- Панель фильтров по разделам (с аккуратным переносом flex-wrap) -->
+            <div id="menu-filters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10 sm:mb-12">
+                <!-- Кнопки генерируются через JS -->
+            </div>
+
+            <!-- Контейнер разделов меню -->
+            <div id="menu-sections" class="space-y-12 sm:space-y-16">
+                <!-- Разделы и карточки генерируются через JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. СТАНДАРТЫ СЕРВИСА ==================== -->
+    <section id="about" class="relative z-10 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 section-tinted border-b border-gold/25">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-gold text-xs uppercase tracking-[0.28em] block">Концепция и регламент</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2.5 mb-4 break-words leading-tight">
+                    Стандарты сервиса <span class="text-gold">«Ренессанс»</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                    Ресторан первой наценочной категории. Работа зала выстроена по канонам европейского гостеприимства, с индивидуальным подбором приборов и хрусталя под каждый курс.
+                </p>
+            </div>
+
+            <!-- Паспорт концепции заведения -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                <div class="glass-card rounded-2xl p-5 text-center">
+                    <span class="text-[11px] uppercase tracking-widest text-gray-400 block mb-1.5">Категория заведения</span>
+                    <span class="font-serif text-lg sm:text-xl font-semibold text-gold-light">1-я наценочная</span>
+                </div>
+                <div class="glass-card rounded-2xl p-5 text-center">
+                    <span class="text-[11px] uppercase tracking-widest text-gray-400 block mb-1.5">Направление кухни</span>
+                    <span class="font-serif text-lg sm:text-xl font-semibold text-gold-light">Европейская / Авторская</span>
+                </div>
+                <div class="glass-card rounded-2xl p-5 text-center">
+                    <span class="text-[11px] uppercase tracking-widest text-gray-400 block mb-1.5">Формат обслуживания</span>
+                    <span class="font-serif text-lg sm:text-xl font-semibold text-gold-light">Индивидуальный и банкетный</span>
+                </div>
+                <div class="glass-card rounded-2xl p-5 text-center">
+                    <span class="text-[11px] uppercase tracking-widest text-gray-400 block mb-1.5">Дресс-код зала</span>
+                    <span class="font-serif text-lg sm:text-xl font-semibold text-gold-light">Black Tie / Cocktail</span>
+                </div>
+            </div>
+
+            <!-- 3 карточки стандартов -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <div class="glass-card p-6 sm:p-8 rounded-2xl">
+                    <div class="w-11 h-11 rounded-xl bg-gold/10 border border-gold/40 flex items-center
