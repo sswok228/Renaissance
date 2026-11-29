@@ -1,359 +1,722 @@
 ```html
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-    <title>Ренессанс — Ресторан высокой европейской кухни</title>
-    
-    <!-- Подключение Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Подключение шрифтов Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-
-    <!-- Конфигурация цветов и шрифтов -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        obsidian: '#070709',
-                        charcoal: '#111115',
-                        graphite: '#18181D',
-                        gold: {
-                            light: '#F6E7B2',
-                            DEFAULT: '#D4AF37',
-                            dark: '#9E7415'
-                        }
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['"Montserrat"', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-
-    <!-- Стили для многослойного фона ар-деко, стеклянных карточек и печати -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ренессанс — Ресторан высокой кухни</title>
     <style>
-        *, *::before, *::after {
+        /* Базовый сброс и жёсткая защита от горизонтального скролла */
+        * {
             box-sizing: border-box;
-        }
-
-        html, body {
-            max-width: 100%;
-            overflow-x: hidden;
-            background-color: #070709;
-            color: #F5F5F5;
-            font-family: 'Montserrat', sans-serif;
             margin: 0;
             padding: 0;
         }
 
-        /* Многослойный роскошный фон с геометрией ар-деко и теплым золотым свечением */
-        .luxury-bg {
-            background-color: #070709;
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            overflow-x: hidden;
+            background-color: #090807;
+        }
+
+        body {
+            width: 100%;
+            overflow-x: hidden;
+            color: #F4EFE6;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.55;
+            /* Богатый, плавный черно-золотой градиент напрямую на body без fixed-слоёв */
+            background-color: #090807;
             background-image:
-                radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.13) 0%, transparent 42%),
-                radial-gradient(circle at 85% 32%, rgba(170, 124, 17, 0.11) 0%, transparent 46%),
-                radial-gradient(circle at 50% 72%, rgba(212, 175, 55, 0.09) 0%, transparent 50%),
-                url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='0.065' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Cpath d='M40 12 L68 40 L40 68 L12 40 Z'/%3E%3Ccircle cx='40' cy='40' r='5'/%3E%3Cpath d='M0 0 L15 15 M80 0 L65 15 M0 80 L15 65 M80 80 L65 65'/%3E%3C/g%3E%3C/svg%3E");
-            background-attachment: fixed;
+                radial-gradient(ellipse 90% 45% at 50% 0%, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0.04) 55%, transparent 80%),
+                radial-gradient(ellipse 85% 40% at 50% 100%, rgba(212, 175, 55, 0.18) 0%, transparent 75%),
+                linear-gradient(180deg, #1b1409 0%, #090807 22%, #151008 48%, #080706 75%, #1d1509 100%);
+            background-repeat: no-repeat;
         }
 
-        /* Полупрозрачные секции поверх общего фона */
-        .section-dark {
-            background: linear-gradient(180deg, rgba(7, 7, 9, 0.84) 0%, rgba(14, 14, 18, 0.88) 100%);
+        /* Общий контейнер */
+        .container {
+            width: 100%;
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 16px;
         }
 
-        .section-tinted {
-            background: linear-gradient(180deg, rgba(17, 17, 21, 0.90) 0%, rgba(10, 10, 13, 0.92) 100%);
+        /* Заголовки в классическом стиле */
+        h1, h2, h3, .serif {
+            font-family: Georgia, "Times New Roman", Times, serif;
+            font-weight: 700;
+            letter-spacing: 0.02em;
         }
 
-        /* Стеклянные карточки с золотой рамкой */
-        .glass-card {
-            background: rgba(17, 17, 22, 0.72);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(212, 175, 55, 0.22);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-        .glass-card:hover {
-            border-color: rgba(212, 175, 55, 0.65);
-            box-shadow: 0 14px 36px rgba(212, 175, 55, 0.12);
-            transform: translateY(-2px);
+        .gold-text {
+            color: #E2C065;
         }
 
-        /* Золотой градиент для заголовков */
-        .text-gold-gradient {
-            background: linear-gradient(135deg, #F6E7B2 0%, #D4AF37 50%, #9E7415 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        /* ==================== ШАПКА САЙТА ==================== */
+        .site-header {
+            background: #0d0b09;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+            padding: 14px 0;
         }
 
-        /* Золотая кнопка */
+        .header-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .brand-emblem {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid #D4AF37;
+            background: linear-gradient(145deg, #22190b, #0c0a08);
+            color: #F3DC96;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Georgia, serif;
+            font-size: 20px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-family: Georgia, serif;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: #F3DC96;
+            display: block;
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #A89F91;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            color: #E9DEC9;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 8px 13px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(25, 20, 13, 0.85);
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        .nav-btn:hover {
+            border-color: #D4AF37;
+            color: #F6E4AD;
+            background: rgba(212, 175, 55, 0.14);
+        }
+
+        .nav-btn-accent {
+            background: linear-gradient(135deg, #DFBD5E 0%, #A87E22 100%);
+            color: #0B0907;
+            border-color: #E5C66B;
+            font-weight: 700;
+        }
+
+        .nav-btn-accent:hover {
+            background: linear-gradient(135deg, #F3DC96 0%, #D4AF37 100%);
+            color: #0B0907;
+        }
+
+        /* ==================== HERO-БЛОК ==================== */
+        .hero {
+            padding: 56px 0 48px;
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #E2C065;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: rgba(22, 17, 10, 0.8);
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 6vw, 48px);
+            line-height: 1.18;
+            color: #F8E7B4;
+            margin-bottom: 16px;
+            word-wrap: break-word;
+        }
+
+        .hero-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 18px auto;
+        }
+
+        .hero-divider span.line {
+            height: 1px;
+            width: 64px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+
+        .hero-divider span.diamond {
+            width: 8px;
+            height: 8px;
+            background: #D4AF37;
+            transform: rotate(45deg);
+        }
+
+        .hero p {
+            max-width: 640px;
+            margin: 0 auto 28px;
+            color: #CFC7BA;
+            font-size: 15px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* Универсальные кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 24px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
         .btn-gold {
-            background: linear-gradient(135deg, #D4AF37 0%, #9E7415 100%);
-            color: #070709;
-            transition: all 0.25s ease;
+            background: linear-gradient(135deg, #E2C164 0%, #A97D1E 100%);
+            color: #0B0907;
+            border-color: #F1D78A;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.22);
         }
+
         .btn-gold:hover {
-            background: linear-gradient(135deg, #F6E7B2 0%, #D4AF37 100%);
-            box-shadow: 0 0 24px rgba(212, 175, 55, 0.4);
-            transform: translateY(-1px);
+            background: linear-gradient(135deg, #F5DF9B 0%, #D4AF37 100%);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.34);
         }
 
-        /* Фон главного первого экрана */
-        .hero-overlay {
-            background:
-                radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.18) 0%, rgba(7, 7, 9, 0.75) 58%, rgba(7, 7, 9, 0.96) 100%);
+        .btn-outline {
+            background: rgba(20, 16, 11, 0.85);
+            color: #F1D78A;
+            border-color: rgba(212, 175, 55, 0.55);
         }
 
-        /* Анимация плавного появления */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-            animation: fadeIn 0.35s ease forwards;
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #E2C065;
         }
 
-        /* Стили версии для печати меню (для зачета на УПК) */
+        /* ==================== СЕКЦИИ ==================== */
+        .section {
+            padding: 52px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 32px;
+        }
+
+        .section-kicker {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            color: #D4AF37;
+            margin-bottom: 8px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(24px, 4.5vw, 36px);
+            color: #FAF3E3;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .section-head p {
+            color: #BFB6A8;
+            font-size: 14px;
+        }
+
+        /* ==================== РАЗДЕЛ «ЗАЛЫ И АТМОСФЕРА» ==================== */
+        .halls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 18px;
+        }
+
+        .hall-card {
+            background: linear-gradient(165deg, rgba(28, 22, 14, 0.94) 0%, rgba(13, 11, 9, 0.96) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.32);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+        }
+
+        .hall-svg-wrap {
+            width: 100%;
+            height: 130px;
+            background: #0B0907;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hall-svg-wrap svg {
+            width: 100%;
+            height: 130px;
+            display: block;
+        }
+
+        .hall-body {
+            padding: 18px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .hall-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #D4AF37;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .hall-body h3 {
+            font-size: 20px;
+            color: #F7E8BC;
+            margin-bottom: 8px;
+        }
+
+        .hall-body p {
+            font-size: 13px;
+            color: #C7BEB0;
+        }
+
+        .hall-btn {
+            width: 100%;
+            padding: 11px 14px;
+            font-size: 12px;
+        }
+
+        /* ==================== МЕНЮ РЕСТОРАНА ==================== */
+        .menu-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .print-btn {
+            background: rgba(24, 19, 12, 0.9);
+            color: #E7C973;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+        }
+
+        .print-btn:hover {
+            background: rgba(212, 175, 55, 0.16);
+            border-color: #E7C973;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .filter-btn {
+            padding: 9px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(20, 16, 11, 0.88);
+            color: #D6CEC2;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: #D4AF37;
+            color: #F6E4AD;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #E2C164 0%, #A97D1E 100%);
+            color: #0B0907;
+            border-color: #F3DC96;
+        }
+
+        .menu-sections-list {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        .menu-category-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .menu-category-header h3 {
+            font-size: clamp(21px, 4vw, 28px);
+            color: #F2D785;
+            white-space: normal;
+        }
+
+        .menu-category-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.55), transparent);
+        }
+
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .dish-card {
+            background: linear-gradient(165deg, rgba(26, 20, 13, 0.92) 0%, rgba(12, 10, 8, 0.95) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.26);
+            border-radius: 12px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .dish-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .dish-name {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: #FAF3E3;
+            line-height: 1.3;
+        }
+
+        .dish-price {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: #E5C366;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .dish-desc {
+            font-size: 13px;
+            color: #B9B0A2;
+            line-height: 1.45;
+        }
+
+        .dish-footer {
+            padding-top: 10px;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .dish-weight-label {
+            color: #8E867A;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 10px;
+        }
+
+        .dish-weight-val {
+            color: #E8CF84;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        /* ==================== СТАНДАРТЫ СЕРВИСА ==================== */
+        .standards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .standard-card {
+            background: linear-gradient(160deg, rgba(27, 21, 13, 0.92), rgba(12, 10, 8, 0.95));
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            border-radius: 12px;
+            padding: 20px 16px;
+            text-align: center;
+        }
+
+        .standard-label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #9F9689;
+            margin-bottom: 6px;
+        }
+
+        .standard-value {
+            font-family: Georgia, serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #F3DC96;
+        }
+
+        /* ==================== БРОНИРОВАНИЕ СТОЛИКА ==================== */
+        .booking-box {
+            max-width: 720px;
+            margin: 0 auto;
+            background: linear-gradient(165deg, rgba(28, 22, 14, 0.95) 0%, rgba(11, 9, 7, 0.98) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            border-radius: 16px;
+            padding: 26px 20px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+        }
+
+        @media (min-width: 640px) {
+            .booking-box {
+                padding: 36px 34px;
+            }
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .form-full {
+                grid-column: 1 / -1;
+            }
+        }
+
+        .field label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #E4C56E;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: #0D0B09;
+            color: #FAF3E3;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: #E5C366;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.18);
+        }
+
+        .booking-submit {
+            width: 100%;
+            margin-top: 18px;
+            padding: 15px 20px;
+            font-size: 13px;
+        }
+
+        .booking-result {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 12px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid #D4AF37;
+            text-align: center;
+        }
+
+        .booking-result.visible {
+            display: block;
+        }
+
+        .booking-code {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: #D4AF37;
+            color: #0B0907;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+        }
+
+        .booking-result p {
+            font-size: 14px;
+            color: #F4EFE6;
+        }
+
+        .booking-result a {
+            color: #F3DC96;
+            font-weight: 700;
+        }
+
+        /* ==================== ПОДВАЛ САЙТА ==================== */
+        .site-footer {
+            background: #090807;
+            padding: 40px 0 32px;
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            padding-bottom: 26px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .footer-col h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #D4AF37;
+            margin-bottom: 10px;
+        }
+
+        .footer-col p {
+            font-size: 13px;
+            color: #B9B0A2;
+            margin-bottom: 6px;
+        }
+
+        .footer-phone {
+            color: #F3DC96;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(243, 220, 150, 0.45);
+        }
+
+        .footer-phone:hover {
+            color: #FFFFFF;
+            border-bottom-color: #FFFFFF;
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            color: #7E766B;
+        }
+
+        /* ==================== СТИЛИ ДЛЯ ПЕЧАТИ МЕНЮ ==================== */
         @media print {
-            body, .luxury-bg {
+            html, body {
                 background: #FFFFFF !important;
                 background-image: none !important;
                 color: #000000 !important;
             }
-            #gold-particles, header, section:not(#menu), footer, #menu-filters, #print-menu-btn, #booking-modal, #gallery-lightbox {
+            .site-header, .hero, #halls, #standards, #reservation, .site-footer, .menu-controls {
                 display: none !important;
             }
             #menu {
-                display: block !important;
-                background: #FFFFFF !important;
                 padding: 0 !important;
                 border: none !important;
             }
-            #menu h2, #menu h3, #menu h4, #menu p, #menu span {
-                color: #000000 !important;
-                background: transparent !important;
-                -webkit-text-fill-color: #000000 !important;
-            }
-            .menu-category-block {
-                break-inside: avoid;
-                margin-bottom: 18px !important;
-                border-bottom: 1px solid #CCCCCC;
-                padding-bottom: 10px;
-            }
-            .menu-card {
-                background: #FFFFFF !important;
-                border: 1px solid #DDDDDD !important;
-                box-shadow: none !important;
-                backdrop-filter: none !important;
-                padding: 10px 12px !important;
-            }
-        }
-    </style>
-</head>
-<body class="luxury-bg antialiased selection:bg-gold selection:text-obsidian relative">
-
-    <!-- Canvas для плавно мерцающих золотых частиц на заднем фоне -->
-    <canvas id="gold-particles" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
-
-    <!-- ==================== 1. ШАПКА САЙТА (HEADER) ==================== -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-gold/25">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 gap-2">
-                <!-- Логотип -->
-                <a href="#" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full border border-gold flex items-center justify-center bg-obsidian/80 group-hover:bg-gold/15 transition">
-                        <span class="font-serif text-xl sm:text-2xl font-bold text-gold">R</span>
-                    </div>
-                    <div class="min-w-0">
-                        <span class="font-serif text-lg sm:text-2xl md:text-3xl font-bold tracking-wider sm:tracking-widest text-gold-gradient block leading-none truncate">
-                            РЕНЕССАНС
-                        </span>
-                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.26em] text-gray-400 block mt-1 truncate">
-                            Fine Dining Restaurant
-                        </span>
-                    </div>
-                </a>
-
-                <!-- Десктопная навигация -->
-                <nav class="hidden lg:flex items-center space-x-6 text-xs tracking-wider uppercase">
-                    <a href="#gallery" class="text-gray-300 hover:text-gold transition">Залы и атмосфера</a>
-                    <a href="#menu" class="text-gray-300 hover:text-gold transition">Меню</a>
-                    <a href="#about" class="text-gray-300 hover:text-gold transition">Стандарты</a>
-                    <a href="#reservation" class="text-gray-300 hover:text-gold transition">Бронирование</a>
-                    <a href="#contacts" class="text-gray-300 hover:text-gold transition">Контакты</a>
-                </nav>
-
-                <!-- Кнопка брони (Десктоп) -->
-                <div class="hidden lg:block shrink-0">
-                    <a href="#reservation" class="btn-gold px-5 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-widest inline-block">
-                        Забронировать стол
-                    </a>
-                </div>
-
-                <!-- Кнопка мобильного меню (Бургер) -->
-                <button id="mobile-menu-btn" type="button" aria-label="Открыть меню навигации"
-                    class="lg:hidden shrink-0 p-2.5 rounded-xl border border-gold/40 text-gold hover:bg-gold/10 transition">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- Выпадающее мобильное меню -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-charcoal/95 backdrop-blur-lg border-b border-gold/30 px-4 pt-2 pb-6 space-y-2 shadow-2xl">
-            <a href="#gallery" class="mobile-link block py-3 px-4 rounded-xl text-sm uppercase tracking-wider text-gray-200 hover:bg-gold/10 hover:text-gold">Залы и атмосфера</a>
-            <a href="#menu" class="mobile-link block py-3 px-4 rounded-xl text-sm uppercase tracking-wider text-gray-200 hover:bg-gold/10 hover:text-gold">Меню ресторана</a>
-            <a href="#about" class="mobile-link block py-3 px-4 rounded-xl text-sm uppercase tracking-wider text-gray-200 hover:bg-gold/10 hover:text-gold">Стандарты сервиса</a>
-            <a href="#reservation" class="mobile-link block py-3 px-4 rounded-xl text-sm uppercase tracking-wider text-gray-200 hover:bg-gold/10 hover:text-gold">Бронирование столика</a>
-            <a href="#contacts" class="mobile-link block py-3 px-4 rounded-xl text-sm uppercase tracking-wider text-gray-200 hover:bg-gold/10 hover:text-gold">Контакты</a>
-            <div class="pt-2">
-                <a href="#reservation" class="mobile-link btn-gold w-full text-center py-3.5 rounded-xl text-xs font-semibold uppercase tracking-widest block">
-                    Забронировать стол
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <!-- ==================== 2. ГЛАВНЫЙ ПЕРВЫЙ ЭКРАН (HERO) ==================== -->
-    <section class="relative z-10 min-h-[92vh] flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 hero-overlay border-b border-gold/25">
-        <!-- Декоративная двойная рамка в стиле ар-деко -->
-        <div class="hidden sm:block absolute inset-7 border border-gold/20 rounded-3xl pointer-events-none"></div>
-        <div class="hidden md:block absolute inset-9 border border-gold/10 rounded-2xl pointer-events-none"></div>
-
-        <div class="relative z-10 w-full max-w-4xl mx-auto text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-obsidian/70 border border-gold/30 mb-6">
-                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
-                <span class="text-gold-light text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.3em] break-words">
-                    1-я наценочная категория • Высокая кухня
-                </span>
-            </div>
-            
-            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-wide sm:tracking-wider text-gold-gradient mb-5 break-words leading-tight">
-                РЕНЕССАНС
-            </h1>
-
-            <!-- Золотой разделитель -->
-            <div class="flex items-center justify-center gap-3 my-5">
-                <span class="h-px w-12 sm:w-24 bg-gradient-to-r from-transparent to-gold"></span>
-                <span class="w-2.5 h-2.5 rotate-45 border border-gold bg-gold/20"></span>
-                <span class="h-px w-12 sm:w-24 bg-gradient-to-l from-transparent to-gold"></span>
-            </div>
-
-            <p class="text-gray-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-8 px-1 break-words">
-                Искусство высокой европейской и авторской гастрономии. Благородная черно-золотая эстетика залов, классическая сервировка и 30 позиций авторского меню.
-            </p>
-
-            <!-- Кнопки действий -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-5 max-w-md sm:max-w-none mx-auto">
-                <a href="#menu" class="btn-gold px-7 py-4 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-widest text-center">
-                    Открыть меню (30 блюд)
-                </a>
-                <a href="#gallery" class="px-7 py-4 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-widest bg-obsidian/60 border border-gold/50 text-gold-light hover:bg-gold/15 hover:border-gold transition text-center">
-                    Посмотреть залы
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 3. ГАЛЕРЕЯ ИНТЕРЬЕРА И СТОЛИКОВ ==================== -->
-    <section id="gallery" class="relative z-10 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 section-tinted border-b border-gold/25">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-gold text-xs uppercase tracking-[0.28em] block">Интерьер и посадочные зоны</span>
-                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2.5 mb-4 break-words leading-tight">
-                    Залы и атмосфера <span class="text-gold">«Ренессанс»</span>
-                </h2>
-                <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
-                    Выберите идеальное пространство для романтического ужина, деловых переговоров или торжественного приема. Нажмите на фото для просмотра или сразу забронируйте понравившуюся зону.
-                </p>
-            </div>
-
-            <!-- Сетка 4 карточек галереи -->
-            <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-                <!-- Карточки генерируются через JS для синхронизации с лайтбоксом и формой брони -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 4. ГАСТРОНОМИЧЕСКАЯ КАРТА (МЕНЮ) ==================== -->
-    <section id="menu" class="relative z-10 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 section-dark border-b border-gold/25">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-                <span class="text-gold text-xs uppercase tracking-[0.28em] block">Гастрономическая карта</span>
-                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2.5 mb-4 break-words leading-tight">
-                    Меню ресторана «Ренессанс»
-                </h2>
-                <p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-6">
-                    Составлено по строгой классической последовательности подачи блюд: от холодных закусок до десертов и напитков с указанием выхода через дробь.
-                </p>
-
-                <!-- Кнопка версии для печати -->
-                <button id="print-menu-btn" type="button" onclick="window.print()"
-                    class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-obsidian/70 border border-gold/45 text-gold-light hover:bg-gold/15 hover:border-gold text-xs uppercase tracking-widest transition">
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
-                    </svg>
-                    <span>Версия меню для печати</span>
-                </button>
-            </div>
-
-            <!-- Панель фильтров по разделам (с аккуратным переносом flex-wrap) -->
-            <div id="menu-filters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10 sm:mb-12">
-                <!-- Кнопки генерируются через JS -->
-            </div>
-
-            <!-- Контейнер разделов меню -->
-            <div id="menu-sections" class="space-y-12 sm:space-y-16">
-                <!-- Разделы и карточки генерируются через JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 5. СТАНДАРТЫ СЕРВИСА ==================== -->
-    <section id="about" class="relative z-10 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 section-tinted border-b border-gold/25">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-gold text-xs uppercase tracking-[0.28em] block">Концепция и регламент</span>
-                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2.5 mb-4 break-words leading-tight">
-                    Стандарты сервиса <span class="text-gold">«Ренессанс»</span>
-                </h2>
-                <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
-                    Ресторан первой наценочной категории. Работа зала выстроена по канонам европейского гостеприимства, с индивидуальным подбором приборов и хрусталя под каждый курс.
-                </p>
-            </div>
-
-            <!-- Паспорт концепции заведения -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-                <div class="glass-card rounded-2xl p-5 text-center">
-                    <span class="text-[11px] uppercase tracking-widest text-gray-400 block mb-1.5">Категория заведения</span>
-                    <span class="font-serif text-lg sm:text-xl font-semibold text-gold-light">1-я наценочная</span>
-                </div>
-                <div class="glass-card rounded-2xl p-5 text-center">
-                    <span class="text-[11px] uppercase tracking-widest text-gray-400 block mb-1.5">Направление кухни</span>
-                    <span class="font-serif text-lg sm:text-xl font-semibold text-gold-light">Европейская / Авторская</span>
-                </div>
-                <div class="glass-card rounded-2xl p-5 text-center">
-                    <span class="text-[11px] uppercase tracking-widest text-gray-400 block mb-1.5">Формат обслуживания</span>
-                    <span class="font-serif text-lg sm:text-xl font-semibold text-gold-light">Индивидуальный и банкетный</span>
-                </div>
-                <div class="glass-card rounded-2xl p-5 text-center">
-                    <span class="text-[11px] uppercase tracking-widest text-gray-400 block mb-1.5">Дресс-код зала</span>
-                    <span class="font-serif text-lg sm:text-xl font-semibold text-gold-light">Black Tie / Cocktail</span>
-                </div>
-            </div>
-
-            <!-- 3 карточки стандартов -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-                <div class="glass-card p-6 sm:p-8 rounded-2xl">
-                    <div class="w-11 h-11 rounded-xl bg-gold/10 border border-gold/40 flex items-center
+            .section-head h2, .section-head p, .section-kicker, .menu-category-header h3, .dish-name, .dish-price, .dish-desc, .dish-weight-val {
+                color: #000000 !impo
