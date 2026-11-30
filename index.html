@@ -1075,4 +1075,171 @@
             {
                 id: 'seafood',
                 title: 'Рыба и морепродукты',
-                items:
+                items: [
+                    {
+                        name: 'Филе дикого сибаса с соусом шампань',
+                        price: '68 BYN',
+                        desc: 'Обжаренное на оливковом масле филе сибаса, молодой шпинат, вонголе и сливочный соус с игристым.',
+                        weight: '270 г'
+                    },
+                    {
+                        name: 'Стейк из мурманского лосося с кремом из цветной капусты',
+                        price: '64 BYN',
+                        desc: 'Филе лосося су-вид, нежный мусс из цветной капусты, красная икра и масло укропа.',
+                        weight: '285 г'
+                    },
+                    {
+                        name: 'Тигровые креветки на огне с чесночным айоли',
+                        price: '59 BYN',
+                        desc: 'Крупные креветки на открытом гриле, томаты черри, чили-масло и домашний айоли.',
+                        weight: '230 г'
+                    }
+                ]
+            },
+            {
+                id: 'desserts',
+                title: 'Авторские десерты',
+                items: [
+                    {
+                        name: 'Шоколадный фондан с мороженым из мадагаскарской ванили',
+                        price: '28 BYN',
+                        desc: 'Тёплый кекс из бельгийского тёмного шоколада 70% с жидким центром и шариком пломбира.',
+                        weight: '180 г'
+                    },
+                    {
+                        name: 'Мильфей с кремом дипломат и свежей малиной',
+                        price: '26 BYN',
+                        desc: 'Хрустящее карамелизированное слоёное тесто, ванильный заварной крем и ягоды.',
+                        weight: '170 г'
+                    },
+                    {
+                        name: 'Медовик «Ренессанс» с солёной карамелью и сусальным золотом',
+                        price: '29 BYN',
+                        desc: 'Тонкие гречишные коржи, сметанный мусс, пралине из пекана и пищевое золото.',
+                        weight: '190 г'
+                    }
+                ]
+            },
+            {
+                id: 'drinks',
+                title: 'Напитки и безалкогольная карта',
+                items: [
+                    {
+                        name: 'Домашний лимонад «Юдзу — Белый персик»',
+                        price: '16 BYN',
+                        desc: 'Пюре белого персика, сок цитруса юдзу, свежая мята и газированная артезианская вода.',
+                        weight: '350 мл'
+                    },
+                    {
+                        name: 'Авторский сбор «Таёжный мёд и облепиха»',
+                        price: '18 BYN',
+                        desc: 'Ягоды северной облепихи, гречишный мёд, веточка розмарина и цедра апельсина.',
+                        weight: '500 мл'
+                    },
+                    {
+                        name: 'Эспрессо-тоник с экстрактом граната',
+                        price: '15 BYN',
+                        desc: 'Двойной эспрессо на зерне класса спешелти, индиан-тоник и гранатовый кордиал.',
+                        weight: '280 мл'
+                    }
+                ]
+            }
+        ];
+
+        const menuContainer = document.getElementById('menuContainer');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        function renderMenu(category = 'all') {
+            menuContainer.innerHTML = '';
+            const filtered = category === 'all'
+                ? MENU_DATA
+                : MENU_DATA.filter(section => section.id === category);
+
+            filtered.forEach(section => {
+                const sectionEl = document.createElement('div');
+                sectionEl.className = 'menu-category';
+
+                const dishesHtml = section.items.map(item => `
+                    <article class="dish-card">
+                        <div>
+                            <div class="dish-top">
+                                <h4 class="dish-name">${item.name}</h4>
+                                <span class="dish-price">${item.price}</span>
+                            </div>
+                            <p class="dish-desc">${item.desc}</p>
+                        </div>
+                        <div class="dish-footer">
+                            <span class="dish-weight-label">Выход блюда</span>
+                            <span class="dish-weight-val">${item.weight}</span>
+                        </div>
+                    </article>
+                `).join('');
+
+                sectionEl.innerHTML = `
+                    <div class="menu-category-header">
+                        <h3>${section.title}</h3>
+                        <div class="menu-category-line"></div>
+                    </div>
+                    <div class="dishes-grid">${dishesHtml}</div>
+                `;
+                menuContainer.appendChild(sectionEl);
+            });
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderMenu(btn.dataset.cat);
+            });
+        });
+
+        renderMenu('all');
+
+        const hallButtons = document.querySelectorAll('.hall-btn');
+        const hallSelect = document.getElementById('hallSelect');
+        const reservationSection = document.getElementById('reservation');
+
+        hallButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                hallSelect.value = btn.dataset.hall;
+                reservationSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        const dateInput = document.getElementById('bookingDate');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+        dateInput.value = today;
+
+        const bookingForm = document.getElementById('bookingForm');
+        const bookingResult = document.getElementById('bookingResult');
+        const bookingCode = document.getElementById('bookingCode');
+        const bookingMessage = document.getElementById('bookingMessage');
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('guestName').value.trim();
+            const phone = document.getElementById('guestPhone').value.trim();
+            const hall = hallSelect.value;
+            const guests = document.getElementById('guestsCount').value;
+            const date = dateInput.value;
+            const time = document.getElementById('bookingTime').value;
+
+            if (!name || !phone || !date || !time) {
+                alert('Пожалуйста, заполните имя, телефон, дату и время визита.');
+                return;
+            }
+
+            const code = 'RN-' + Math.floor(1000 + Math.random() * 9000);
+            bookingCode.textContent = `РЕЗЕРВ #${code}`;
+            bookingMessage.innerHTML = `
+                Благодарим, <strong>${name}</strong>! Столик в локации <strong>«${hall}»</strong> (${guests}) зарезервирован на <strong>${date}</strong> в <strong>${time}</strong>.<br>
+                Для срочных изменений звоните консьержу: <a href="tel:+375259119826">+375 25 911-98-26</a>.
+            `;
+            bookingResult.classList.add('visible');
+        });
+    </script>
+</body>
+</html>
+
