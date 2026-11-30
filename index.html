@@ -1,5 +1,3 @@
-```html
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ренессанс — Ресторан высокой кухни</title>
     <style>
-        /* Базовый сброс и защита от горизонтального скролла */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -35,7 +32,6 @@
             background-repeat: no-repeat;
         }
 
-        /* Общий контейнер */
         .container {
             width: 100%;
             max-width: 1060px;
@@ -43,7 +39,6 @@
             padding: 0 16px;
         }
 
-        /* Заголовки в классическом стиле */
         h1, h2, h3, .serif {
             font-family: Georgia, "Times New Roman", Times, serif;
             font-weight: 700;
@@ -54,7 +49,6 @@
             color: #E2C065;
         }
 
-        /* ==================== ШАПКА САЙТА ==================== */
         .site-header {
             background: #0d0b09;
             border-bottom: 1px solid rgba(212, 175, 55, 0.28);
@@ -150,7 +144,6 @@
             color: #0B0907;
         }
 
-        /* ==================== HERO-БЛОК ==================== */
         .hero {
             padding: 56px 0 48px;
             text-align: center;
@@ -213,7 +206,6 @@
             gap: 12px;
         }
 
-        /* Универсальные кнопки */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -257,7 +249,6 @@
             border-color: #E2C065;
         }
 
-        /* ==================== СЕКЦИИ ==================== */
         .section {
             padding: 52px 0;
             border-bottom: 1px solid rgba(212, 175, 55, 0.16);
@@ -290,7 +281,6 @@
             font-size: 14px;
         }
 
-        /* ==================== РАЗДЕЛ «ЗАЛЫ И АТМОСФЕРА» ==================== */
         .halls-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
@@ -306,17 +296,11 @@
             flex-direction: column;
             justify-content: space-between;
             box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-            transition: transform 0.22s ease, border-color 0.22s ease;
-        }
-
-        .hall-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(212, 175, 55, 0.65);
         }
 
         .hall-svg-wrap {
             width: 100%;
-            height: 136px;
+            height: 130px;
             background: #0B0907;
             border-bottom: 1px solid rgba(212, 175, 55, 0.22);
             display: flex;
@@ -326,7 +310,7 @@
 
         .hall-svg-wrap svg {
             width: 100%;
-            height: 136px;
+            height: 130px;
             display: block;
         }
 
@@ -365,7 +349,6 @@
             font-size: 12px;
         }
 
-        /* ==================== МЕНЮ РЕСТОРАНА ==================== */
         .menu-controls {
             display: flex;
             flex-direction: column;
@@ -385,10 +368,6 @@
             text-transform: uppercase;
             letter-spacing: 0.1em;
             cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: background 0.2s, border-color 0.2s;
         }
 
         .print-btn:hover {
@@ -434,10 +413,6 @@
             gap: 36px;
         }
 
-        .menu-category-block.hidden {
-            display: none;
-        }
-
         .menu-category-header {
             display: flex;
             align-items: center;
@@ -472,11 +447,6 @@
             flex-direction: column;
             justify-content: space-between;
             gap: 12px;
-            transition: border-color 0.2s ease;
-        }
-
-        .dish-card:hover {
-            border-color: rgba(212, 175, 55, 0.52);
         }
 
         .dish-top {
@@ -493,21 +463,6 @@
             font-weight: 700;
             color: #FAF3E3;
             line-height: 1.3;
-        }
-
-        .dish-badge-chef {
-            display: inline-block;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 9px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #0B0907;
-            background: #E2C065;
-            padding: 2px 6px;
-            border-radius: 4px;
-            margin-left: 6px;
-            vertical-align: middle;
         }
 
         .dish-price {
@@ -551,7 +506,6 @@
             font-weight: 600;
         }
 
-        /* ==================== СТАНДАРТЫ СЕРВИСА ==================== */
         .standards-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -562,24 +516,8 @@
             background: linear-gradient(160deg, rgba(27, 21, 13, 0.92), rgba(12, 10, 8, 0.95));
             border: 1px solid rgba(212, 175, 55, 0.28);
             border-radius: 12px;
-            padding: 22px 18px;
+            padding: 20px 16px;
             text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .standard-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: 1px solid rgba(212, 175, 55, 0.45);
-            background: rgba(212, 175, 55, 0.08);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 4px;
         }
 
         .standard-label {
@@ -588,6 +526,7 @@
             text-transform: uppercase;
             letter-spacing: 0.12em;
             color: #9F9689;
+            margin-bottom: 6px;
         }
 
         .standard-value {
@@ -597,13 +536,6 @@
             color: #F3DC96;
         }
 
-        .standard-note {
-            font-size: 12px;
-            color: #B4ABA0;
-            line-height: 1.4;
-        }
-
-        /* ==================== БРОНИРОВАНИЕ СТОЛИКА ==================== */
         .booking-box {
             max-width: 720px;
             margin: 0 auto;
@@ -646,8 +578,7 @@
         }
 
         .field input,
-        .field select,
-        .field textarea {
+        .field select {
             width: 100%;
             padding: 12px 14px;
             border-radius: 10px;
@@ -657,35 +588,12 @@
             font-size: 14px;
             font-family: inherit;
             outline: none;
-            color-scheme: dark;
-        }
-
-        .field textarea {
-            resize: vertical;
-            min-height: 82px;
         }
 
         .field input:focus,
-        .field select:focus,
-        .field textarea:focus {
+        .field select:focus {
             border-color: #E5C366;
             box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.18);
-        }
-
-        .field-error {
-            color: #F28B82;
-            font-size: 11px;
-            margin-top: 5px;
-            display: none;
-        }
-
-        .field.has-error input,
-        .field.has-error select {
-            border-color: #E06666;
-        }
-
-        .field.has-error .field-error {
-            display: block;
         }
 
         .booking-submit {
@@ -697,8 +605,8 @@
 
         .booking-result {
             display: none;
-            margin-top: 22px;
-            padding: 20px;
+            margin-top: 20px;
+            padding: 18px;
             border-radius: 12px;
             background: rgba(212, 175, 55, 0.1);
             border: 1px solid #D4AF37;
@@ -711,24 +619,117 @@
 
         .booking-code {
             display: inline-block;
-            padding: 5px 14px;
+            padding: 4px 12px;
             border-radius: 999px;
             background: #D4AF37;
             color: #0B0907;
             font-size: 12px;
             font-weight: 700;
-            letter-spacing: 0.1em;
-            margin-bottom: 10px;
-        }
-
-        .booking-result h4 {
-            font-family: Georgia, serif;
-            font-size: 19px;
-            color: #F8E7B4;
+            letter-spacing: 0.08em;
             margin-bottom: 8px;
         }
 
         .booking-result p {
             font-size: 14px;
             color: #F4EFE6;
-          
+        }
+
+        .booking-result a {
+            color: #F3DC96;
+            font-weight: 700;
+        }
+
+        .site-footer {
+            background: #090807;
+            padding: 40px 0 32px;
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            padding-bottom: 26px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .footer-col h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #D4AF37;
+            margin-bottom: 10px;
+        }
+
+        .footer-col p {
+            font-size: 13px;
+            color: #B9B0A2;
+            margin-bottom: 6px;
+        }
+
+        .footer-phone {
+            color: #F3DC96;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(243, 220, 150, 0.45);
+        }
+
+        .footer-phone:hover {
+            color: #FFFFFF;
+            border-bottom-color: #FFFFFF;
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            color: #7E766B;
+        }
+
+        @media print {
+            html, body {
+                background: #FFFFFF !important;
+                background-image: none !important;
+                color: #000000 !important;
+            }
+            .site-header, .hero, #halls, #standards, #reservation, .site-footer, .menu-controls {
+                display: none !important;
+            }
+            #menu {
+                padding: 0 !important;
+                border: none !important;
+            }
+            .section-head h2, .section-head p, .section-kicker, .menu-category-header h3, .dish-name, .dish-price, .dish-desc, .dish-weight-val {
+                color: #000000 !important;
+            }
+            .dish-card {
+                background: #FFFFFF !important;
+                border: 1px solid #CCCCCC !important;
+                break-inside: avoid;
+            }
+            .dish-weight-val {
+                background: transparent !important;
+                border: 1px solid #999999 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="brand">
+                <div class="brand-emblem">R</div>
+                <div>
+                    <span class="brand-title">РЕНЕССАНС</span>
+                    <span class="brand-sub">Высокая кухня • Минск</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="#halls" class="nav-btn">Залы</a>
+                <a href="#menu" class="nav-btn">Меню</a>
+                <a hr
